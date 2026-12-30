@@ -1,97 +1,68 @@
-EBMS — E-commerce Business Management System
-E
-EBMSBusiness Control Center
-WORKSPACE
-▦Overview
-▤Orders
-⬡Products & Stock
-＄Finance
-♙Team & Tasks
-✧Automation
-⌘Integrations
-EBMS MVP · Demo workspace
-Data is stored in this browser.
-Overview
-DEMO DATA
-OW
-Good morning, Olivia 👋
-Here’s what’s happening in your store today.
-＋ Add order
-Revenue performance
-Last 7 days · demo
-Needs attention
-0 alerts
-Recent orders
-View all orders →
-Order
-Customer
-Date
-Status
-Total
-Orders
-Track order flow, fulfilment and delivery exceptions.
-＋ Add order
-Demo workspace: orders entered here are saved locally. Connect Shopify or WooCommerce in Integrations to enable live synchronization in a deployed edition.
-All orders
-Export CSV
-Order
-Customer
-Date
-Channel
-Status
-Total
-Products & inventory
-Monitor stock levels, product costs and replenishment priorities.
-＋ Add product
-Product catalogue
-Export CSV
-SKU
-Product
-On hand
-Reorder at
-Unit cost
-Unit price
-Stock status
-Financial performance
-Understand revenue, direct costs and estimated contribution.
-＋ Add expense
-Profit bridge
-Based on recorded orders
-Expense register
-Export CSV
-Contribution estimate = recorded order revenue − product cost − recorded expenses. This is a management estimate, not an accounting statement. Taxes, refunds, payment timing and other costs must be recorded correctly for reliable reporting.
-Team & tasks
-Assign operational actions and monitor completion.
-＋ Add task
-Action tracker
-Complete tasks to update the KPI
-Task
-Owner
-Due date
-Priority
-Status
-Automation center
-Rules that continuously evaluate your local demo data.
-RULE ENGINE · MVP
-These rules run whenever the dashboard refreshes or you change data. Notifications are shown inside EBMS. Background jobs, email/SMS delivery and always-on monitoring require a hosted backend in the production edition.
-Automation activity
-Run checks now
-Store integrations
-Connect your commerce platform to remove manual data entry.
-CONNECTIONS NOT LIVE
-Security note: Never paste store API secrets into this demo. Live connections must use OAuth and encrypted server-side token storage. This prototype does not transmit or store credentials.
-🛍 ShopifyImport orders, products, inventory and fulfilment updates.
-Connection setup
-🧩 WooCommerceSync orders, products, stock and order status via REST API/webhooks.
-Connection setup
-✉ Email notificationsSend low-stock and order exception alerts.
-Planned
-📊 Accounting exportExport transaction data for your accounting workflow.
-Export orders
-Production connection checklist
-Backend and databaseTenant-isolated database, authentication, encrypted secrets and audit log.
-Shopify OAuth appInstall flow, minimum scopes, webhook verification and token rotation.
-WooCommerce REST integrationStore URL authorization, webhook signatures, retry and reconciliation.
-Add record
-✕
-CancelSave record
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EBMS — Business Control Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6fa;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:#126e65;color:white;font-weight:650}button.secondary{background:#e9eef4;color:#243248}button.danger{background:#b93838}.hidden{display:none!important}.wrap{max-width:1200px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-size:23px;font-weight:800;letter-spacing:-.7px}.brand span{color:#128477}.muted{color:#69778b}.panel{background:white;border:1px solid #e5eaf0;border-radius:15px;padding:20px;box-shadow:0 8px 28px #14243b0a}.auth{max-width:430px;margin:9vh auto}.auth h1{margin:0 0 8px}.field{display:grid;gap:6px;margin:12px 0}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #dce3eb;border-radius:8px;background:white;color:#172033}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:205px 1fr;gap:18px}.nav{display:grid;gap:7px;align-content:start}.nav button{text-align:left;background:transparent;color:#526075}.nav button.active{background:#e5f4f1;color:#08766a}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric{font-size:25px;font-weight:800;margin-top:7px}.section{display:none}.section.active{display:block}.section h2{margin:0 0 4px}.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f4;font-size:13px}th{color:#68768a;font-weight:650}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf3f7;font-size:12px}.bar{height:8px;background:#e9eef2;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#159888}.notice{padding:11px 13px;background:#fff7e6;border-radius:9px;color:#75521a;margin:12px 0}.actions{display:flex;gap:7px;flex-wrap:wrap}.small{padding:6px 9px;font-size:12px}.error{color:#b93838;white-space:pre-wrap;margin-top:10px;font-size:13px}@media(max-width:760px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div id="auth" class="wrap auth panel">
+<div class="brand">EBMS <span>Business Control Center</span></div>
+<p class="muted">Sign in to securely access your business workspace.</p>
+<div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+<div class="row"><button onclick="signIn()">Sign in</button><button class="secondary" onclick="signUp()">Create account</button></div>
+<div id="authMsg" class="error"></div>
+<p class="muted" style="font-size:12px">New accounts may require email confirmation, depending on your Supabase Auth settings.</p>
+</div>
+<div id="app" class="wrap hidden">
+<header class="top"><div><div class="brand">EBMS <span>Business Control Center</span></div><div class="muted" id="welcome">Workspace</div></div><div class="row"><select id="storeSelect" onchange="switchStore()"></select><button class="secondary" onclick="newStore()">+ Store</button><button class="secondary" onclick="signOut()">Sign out</button></div></header>
+<div class="layout"><nav class="nav">
+<button class="active" data-tab="overview" onclick="showTab('overview')">Overview</button>
+<button data-tab="orders" onclick="showTab('orders')">Orders</button>
+<button data-tab="products" onclick="showTab('products')">Products & stock</button>
+<button data-tab="finance" onclick="showTab('finance')">Finance</button>
+<button data-tab="tasks" onclick="showTab('tasks')">Team & tasks</button>
+<button data-tab="integrations" onclick="showTab('integrations')">Integrations</button>
+</nav><main>
+<section id="overview" class="section active"><div class="panel"><h2>Overview</h2><p class="muted">Live figures from your Supabase workspace.</p><div class="cards" id="metrics"></div><h3>Recent orders</h3><div id="recent"></div></div></section>
+<section id="orders" class="section"><div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Orders</h2><p class="muted">Track orders, fulfilment and delivery exceptions.</p></div><button onclick="addOrder()">+ Add order</button></div><div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div></div></section>
+<section id="products" class="section"><div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Products & inventory</h2><p class="muted">Monitor stock and replenishment priorities.</p></div><button onclick="addProduct()">+ Add product</button></div><div class="tablewrap"><table><thead><tr><th>SKU</th><th>Product</th><th>On hand</th><th>Reorder at</th><th>Unit price</th><th>Stock status</th><th></th></tr></thead><tbody id="productsBody"></tbody></table></div></div></section>
+<section id="finance" class="section"><div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Finance</h2><p class="muted">Management estimates based on recorded orders and expenses.</p></div><button onclick="addExpense()">+ Add expense</button></div><div class="cards" id="financeMetrics"></div><div id="expenseBody"></div><div class="notice">These figures are management estimates, not accounting statements. Record refunds, taxes, payment fees and all relevant costs before relying on them.</div></div></section>
+<section id="tasks" class="section"><div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Team & tasks</h2><p class="muted">Assign operational actions and monitor completion.</p></div><button onclick="addTask()">+ Add task</button></div><div class="tablewrap"><table><thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="tasksBody"></tbody></table></div></div></section>
+<section id="integrations" class="section"><div class="panel"><h2>Store integrations</h2><p class="muted">Connect your commerce platform to enable automatic synchronization.</p><div class="notice">Shopify OAuth and WooCommerce API/webhook flows are not yet implemented. Do not paste store API secrets into this page.</div><h3>Production connection checklist</h3><ul><li>Server-side OAuth and encrypted token storage</li><li>Webhook signature verification and idempotent processing</li><li>Retry, reconciliation and audit logging</li><li>Tenant-isolated permissions and monitoring</li></ul></div></section>
+<div id="message" class="error"></div>
+</main></div></div>
+<script>
+const SUPABASE_URL='https://zixhgonbsenlhwrgpcsv.supabase.co';
+const SUPABASE_KEY='sb_publishable_5Nfc7YcpiWNQhOV2ty5fpA_g_NP-Hqa';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null,store=null,stores=[],orders=[],products=[],expenses=[],tasks=[];
+const el=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n)||0);
+function msg(s,where='message'){el(where).textContent=s||''}
+async function signIn(){msg('');const {error}=await client.auth.signInWithPassword({email:el('email').value,password:el('password').value});if(error)msg(error.message,'authMsg')}
+async function signUp(){msg('');const {error}=await client.auth.signUp({email:el('email').value,password:el('password').value});if(error)msg(error.message,'authMsg');else msg('Account created. Check your email if confirmation is enabled.','authMsg')}
+async function signOut(){await client.auth.signOut()}
+client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;boot()});
+async function boot(){if(!user){el('auth').classList.remove('hidden');el('app').classList.add('hidden');return}el('auth').classList.add('hidden');el('app').classList.remove('hidden');el('welcome').textContent=user.email||'Signed in';await loadStores()}
+async function run(q){const {data,error}=await q;if(error)throw error;return data||[]}
+async function loadStores(){try{stores=await run(client.from('stores').select('*').order('created_at'));if(!stores.length){const name=prompt('Name your first store or workspace:','My Store');if(!name)return;const made=await run(client.from('stores').insert({owner_id:user.id,platform:'woocommerce',name}).select().single());stores=[made]}if(!store||!stores.some(s=>s.id===store.id))store=stores[0];el('storeSelect').innerHTML=stores.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');el('storeSelect').value=store.id;await loadData()}catch(e){msg(e.message)}}
+async function newStore(){const name=prompt('Store/workspace name:');if(!name)return;try{const s=await run(client.from('stores').insert({owner_id:user.id,platform:'woocommerce',name}).select().single());stores.push(s);store=s;await loadStores()}catch(e){msg(e.message)}}
+async function switchStore(){store=stores.find(s=>s.id===el('storeSelect').value);await loadData()}
+async function loadData(){try{[orders,products,expenses,tasks]=await Promise.all([run(client.from('orders').select('*').eq('store_id',store.id).order('created_at',{ascending:false})),run(client.from('products').select('*').eq('store_id',store.id).order('name')),run(client.from('expenses').select('*').eq('owner_id',user.id).eq('store_id',store.id).order('incurred_on',{ascending:false})),run(client.from('tasks').select('*').eq('owner_id',user.id).eq('store_id',store.id).order('created_at',{ascending:false}))]);render()}catch(e){msg(e.message)}}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));msg('')}
+function render(){const rev=orders.filter(o=>!['Cancelled','Returned'].includes(o.status)).reduce((a,o)=>a+Number(o.total_amount),0),low=products.filter(p=>Number(p.stock_on_hand)<=Number(p.reorder_point)).length,exp=expenses.reduce((a,e)=>a+Number(e.amount),0);el('metrics').innerHTML=[['Orders',orders.length],['Revenue',money(rev)],['Products',products.length],['Low stock',low]].map(x=>'<div class="panel"><div class="muted">'+x[0]+'</div><div class="metric">'+x[1]+'</div></div>').join('');el('recent').innerHTML=orders.slice(0,5).map(o=>'<p>'+esc(o.external_id)+' · '+esc(o.customer_name||'Customer')+' · '+esc(o.status)+' · '+money(o.total_amount)+'</p>').join('')||'<p class="muted">No orders yet.</p>';el('ordersBody').innerHTML=orders.map(o=>'<tr><td>'+esc(o.external_id)+'</td><td>'+esc(o.customer_name)+'</td><td><select onchange="changeOrder(\''+o.id+'\',this.value)">'+['Pending','Processing','Shipped','Delivered','Cancelled','Returned'].map(s=>'<option '+(s===o.status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td>'+money(o.total_amount)+'</td><td><button class="danger small" onclick="removeRow(\'orders\',\''+o.id+'\')">Delete</button></td></tr>').join('');el('productsBody').innerHTML=products.map(p=>'<tr><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+p.stock_on_hand+'</td><td>'+p.reorder_point+'</td><td>'+money(p.unit_price)+'</td><td><span class="pill">'+(Number(p.stock_on_hand)<=Number(p.reorder_point)?'Reorder':'In stock')+'</span></td><td><button class="danger small" onclick="removeRow(\'products\',\''+p.id+'\')">Delete</button></td></tr>').join('');el('financeMetrics').innerHTML=[['Revenue',money(rev)],['Expenses',money(exp)],['Contribution estimate',money(rev-exp)]].map(x=>'<div class="panel"><div class="muted">'+x[0]+'</div><div class="metric">'+x[1]+'</div></div>').join('');el('expenseBody').innerHTML=expenses.map(e=>'<p>'+esc(e.category)+' · '+esc(e.description)+' · '+money(e.amount)+' · '+esc(e.incurred_on)+'</p>').join('')||'<p class="muted">No expenses recorded.</p>';el('tasksBody').innerHTML=tasks.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+esc(t.assignee)+'</td><td>'+esc(t.due_at)+'</td><td>'+esc(t.priority)+'</td><td>'+esc(t.status)+'</td><td><button class="secondary small" onclick="finishTask(\''+t.id+'\')">Complete</button></td></tr>').join('')}
+async function changeOrder(id,status){try{await run(client.from('orders').update({status,updated_at:new Date().toISOString()}).eq('id',id));await loadData()}catch(e){msg(e.message)}}
+async function removeRow(table,id){if(!confirm('Delete this record?'))return;try{await run(client.from(table).delete().eq('id',id));await loadData()}catch(e){msg(e.message)}}
+async function addOrder(){const external_id=prompt('Order number:');if(!external_id)return;const customer_name=prompt('Customer name:','');const total_amount=Number(prompt('Order total:','0'));if(!Number.isFinite(total_amount))return;try{await run(client.from('orders').insert({store_id:store.id,external_id,customer_name,status:'Pending',total_amount}));await loadData()}catch(e){msg(e.message)}}
+async function addProduct(){const name=prompt('Product name:');if(!name)return;const sku=prompt('SKU:','');const stock_on_hand=Number(prompt('Units on hand:','0'));const reorder_point=Number(prompt('Reorder at:','0'));const unit_price=Number(prompt('Unit price:','0'));try{await run(client.from('products').insert({store_id:store.id,external_id:sku||crypto.randomUUID(),sku,name,stock_on_hand,reorder_point,unit_price}));await loadData()}catch(e){msg(e.message)}}
+async function addExpense(){const category=prompt('Expense category:');if(!category)return;const description=prompt('Description:','');const amount=Number(prompt('Amount:','0'));if(!Number.isFinite(amount)||amount<0)return;try{await run(client.from('expenses').insert({owner_id:user.id,store_id:store.id,category,description,amount}));await loadData()}catch(e){msg(e.message)}}
+async function addTask(){const title=prompt('Task title:');if(!title)return;const assignee=prompt('Owner/assignee:','');const due_at=prompt('Due date (YYYY-MM-DD):','');try{await run(client.from('tasks').insert({owner_id:user.id,store_id:store.id,title,assignee,due_at:due_at||null}));await loadData()}catch(e){msg(e.message)}}
+async function finishTask(id){try{await run(client.from('tasks').update({status:'completed'}).eq('id',id));await loadData()}catch(e){msg(e.message)}}
+client.auth.getSession().then(({data})=>{user=data.session?.user||null;boot()});
+</script>
+</body></html>

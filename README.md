@@ -1,35 +1,35 @@
 # EBMS — E-commerce Business Management System
 
-EBMS is an e-commerce business control center for orders, products and stock, finance, team tasks, automation, and store integrations.
+EBMS is a business control center for e-commerce operations: orders, products and stock, finance, team tasks, and store integrations.
 
-## Current build status
+## Current implementation
 
-- `index.html` is the recovered EBMS MVP interface.
-- Supabase project **EBMS** is active in the Frankfurt region (`eu-central-1`).
-- The initial database migration is recorded in Supabase as `20261230002311` (`ebms_initial_schema`).
-- `supabase/migrations/` keeps the SQL migration under version control.
-- This is a deployable static MVP baseline, **not yet a production-connected application**. The existing interface still uses browser-local demo data; authentication, tenant-aware live data access, and commerce integrations remain to be implemented.
+- Static web application in `index.html`, suitable for Vercel hosting.
+- Supabase Auth email/password sign-in and account creation.
+- Supabase-backed stores, orders, products, expenses, and tasks.
+- Database access is scoped through Supabase Row Level Security policies.
+- Initial database schema is tracked in `supabase/migrations/20261230002311_ebms_initial_schema.sql`.
+
+## Supabase project
+
+- Project: `EBMS`
+- Region: `eu-central-1`
+- Project URL: `https://zixhgonbsenlhwrgpcsv.supabase.co`
+- Browser uses the Supabase publishable key. Never put a service-role key or commerce-provider secret in client-side code.
 
 ## Deploy to Vercel
 
-Import this GitHub repository into Vercel. It is a static site:
+Import `marwanaliibrahim-coder/EBMS` into Vercel and use:
 - Framework preset: Other
-- Build command: leave empty
+- Build command: none
 - Output directory: `.`
-- Install command: leave empty
+- Install command: none
 
-The `vercel.json` file provides SPA fallback routing.
+The repository includes `vercel.json` for fallback routing.
 
-## Production roadmap
+## Not yet production-complete
 
-1. Add Supabase Auth and replace browser-local data with database-backed, owner-scoped operations.
-2. Implement server-side Shopify OAuth and WooCommerce authorization.
-3. Store integration secrets securely on the server; never expose service-role keys or commerce secrets in browser code.
-4. Verify webhooks, make event processing idempotent, and add retries/reconciliation.
-5. Add tests, audit logs, monitoring, backup and recovery procedures.
-
-## Public configuration
-
-Supabase project URL: `https://zixhgonbsenlhwrgpcsv.supabase.co`
-
-The Supabase publishable key is intended for browser use only alongside correctly enforced Row Level Security. Do not commit service-role keys or private provider credentials.
+- Shopify OAuth and webhook ingestion are not implemented.
+- WooCommerce authorization, webhook verification, retries, and reconciliation are not implemented.
+- The current UI is an MVP; several entry flows use browser prompts and need a validated form-based UX.
+- Before commercial launch, add automated tests, audit logs, monitoring, backups, rate limits, and a security review.
